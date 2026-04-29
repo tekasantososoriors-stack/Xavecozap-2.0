@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>XavecoZap</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      background: #111;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #ff2e63;
+      width: 300px;
+    }
+
+    h1 {
+      color: #ff2e63;
+      margin-bottom: 10px;
+    }
+
+    select {
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 15px;
+    }
+
+    #texto {
+      margin: 20px 0;
+      font-size: 16px;
+      min-height: 60px;
+    }
+
+    button {
+      background: #ff2e63;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #ff4f81;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💘 XavecoZap</h1>
+
+  <select id="categoria">
+    <option value="inicio">Iniciar conversa</option>
+    <option value="demora">Demorou pra responder</option>
+    <option value="manter">Manter conversa</option>
+    <option value="flertar">Flertar</option>
+    <option value="ousado">Mais ousado</option>
+    <option value="semAssunto">Sem assunto</option>
+    <option value="zoar">Zoar</option>
+    <option value="final">Finalizar</option>
+  </select>
+
+  <p id="texto">Escolhe uma categoria e clica no botão 😏</p>
+
+  <button onclick="gerar()">Gerar</button>
+  <button onclick="copiar()">Copiar</button>
+</div>
+
+<script>
+  const frases = {
+    inicio: [
+      "E aí 😄 tá fazendo o que agora?",
+      "Do nada pensei em ti… coincidência ou destino? 👀",
+      "Bora conversar ou tá ocupada sendo linda? 😏"
+    ],
+    demora: [
+      "Vou fingir que tu tá ocupada kkk",
+      "A resposta veio de Sedex? 😂",
+      "Se demorar muito vou achar que tá com saudade 👀"
+    ],
+    manter: [
+      "Me conta algo aleatório teu",
+      "Tu prefere sair ou ficar de boa?",
+      "Qual foi a melhor coisa do teu dia?"
+    ],
+    flertar: [
+      "Tu sempre chama atenção assim? 😏",
+      "Tô começando a achar que tu é problema",
+      "Nem falamos muito e tu já tá na minha cabeça 👀"
+    ],
+    ousado: [
+      "Se eu te chamasse pra sair, tu iria? 😏",
+      "Tu parece dar trabalho… tô certo?",
+      "Tu é tranquila ou perigo? kkk"
+    ],
+    semAssunto: [
+      "Buguei aqui, me ajuda kkk",
+      "Tô sem assunto mas quero falar contigo 😄",
+      "A gente precisa de assunto ou só conversar já basta? 👀"
+    ],
+    zoar: [
+      "Tu responde rápido assim com todo mundo? 😏",
+      "Vou cobrar por mensagem kkk",
+      "Cuidado que eu me apego 😂"
+    ],
+    final: [
+      "Curti falar contigo 😄",
+      "Depois a gente continua 👀",
+      "Some não hein"
+    ]
+  };
+
+  function gerar() {
+    const categoria = document.getElementById("categoria").value;
+    const lista = frases[categoria];
+    const aleatorio = Math.floor(Math.random() * lista.length);
+    document.getElementById("texto").innerText = lista[aleatorio];
+  }
+
+  function copiar() {
+    const texto = document.getElementById("texto").innerText;
+    navigator.clipboard.writeText(texto);
+    alert("Copiado 😄");
+  }
+</script>
+
+</body>
+</html>
